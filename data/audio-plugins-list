@@ -40,6 +40,7 @@ org.freedesktop.LinuxAudio.Plugins.OBXd
 org.freedesktop.LinuxAudio.Plugins.peakeater
 org.freedesktop.LinuxAudio.Plugins.Ratatouille
 org.freedesktop.LinuxAudio.Plugins.reMID-lv2
+org.freedesktop.LinuxAudio.Plugins.Samplo
 org.freedesktop.LinuxAudio.Plugins.setBfree
 org.freedesktop.LinuxAudio.Plugins.sfizz
 org.freedesktop.LinuxAudio.Plugins.Sorcer
