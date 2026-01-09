@@ -25,9 +25,9 @@ fi
 
 
 if test -z "$NO_INSTALL" ; then
-   $FLATPAK_BUILDER --force-clean --ccache --install --user --mirror-screenshots-url=https://dl.flathub.org/media/ $* repo $manifest
+   $FLATPAK_BUILDER --force-clean --ccache --install --user --compose-url-policy=full --mirror-screenshots-url=https://dl.flathub.org/media/ $* repo $manifest
 else
-   $FLATPAK_BUILDER --force-clean --ccache --mirror-screenshots-url=https://dl.flathub.org/media/ $* repo $manifest
+   $FLATPAK_BUILDER --force-clean --ccache --compose-url-policy=full --mirror-screenshots-url=https://dl.flathub.org/media/ $* repo $manifest
 fi
 
 # Newer version of flatpak-builder seems to have the AppStream file in metainfo.
