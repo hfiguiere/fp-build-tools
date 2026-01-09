@@ -1,6 +1,6 @@
 #!/bin/sh
 
-branch="23.08"
+branch="25.08"
 plugins=
 
 for i in `cat data/audio-plugins-list`; do
@@ -9,4 +9,4 @@ for i in `cat data/audio-plugins-list`; do
     fi
 done
 
-flatpak uninstall $plugins
+flatpak uninstall --user $plugins
