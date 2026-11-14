@@ -1,0 +1,41 @@
+#!/bin/sh
+
+set -e
+set -x
+
+if test -z "$1" ; then
+   echo "Argument required"
+   exit 1
+fi
+
+app_id=`basename $PWD`
+
+if test -f $app_id.json ; then
+   manifest=$app_id.json
+elif test -f $app_id.yaml; then
+   manifest=$app_id.yaml
+elif test -f $app_id.yml; then
+   manifest=$app_id.yml
+else
+   echo "Manifest not found"
+   exit 1
+fi
+
+branch=$1
+
+app_name=`echo $app_id | grep -o "[^\\.]*$"`
+
+git fetch
+git checkout branch/$branch
+git pull -r origin branch/$branch
+git checkout -b eol-$branch
+git submodule update
+
+jq ".[\"disable-external-data-checker\"] = true" flathub.json | jq --indent 4 ".[\"end-of-life\"] = \"This branch is no longer maintained.\""  > flathub.json.new
+mv flathub.json.new flathub.json
+git add flathub.json
+
+git commit -m "EOL branch and disable f-e-d-c"
+
+git push -u origin HEAD
+
